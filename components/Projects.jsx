@@ -1,0 +1,162 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { projectFilters, projects } from "@/lib/data";
+import ProjectVisual from "./ProjectVisual";
+import { ArrowUpRight } from "./Icons";
+
+const filterCounts = projectFilters.reduce((counts, filter) => {
+  counts[filter.id] =
+    filter.id === "all"
+      ? projects.length
+      : projects.filter((project) => project.type === filter.id).length;
+  return counts;
+}, {});
+
+export default function Projects() {
+  const [filter, setFilter] = useState("all");
+  const gridRef = useRef(null);
+
+  const visibleProjects = useMemo(
+    () =>
+      filter === "all"
+        ? projects
+        : projects.filter((project) => project.type === filter),
+    [filter],
+  );
+
+  useEffect(() => {
+    const cards = gridRef.current?.querySelectorAll(".project-card");
+    if (!cards?.length) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cards.forEach((card) => card.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -32px 0px" },
+    );
+
+    cards.forEach((card) => {
+      if (!card.classList.contains("is-visible")) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, [filter]);
+
+  const handlePointerMove = (event) => {
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
+    card.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+  };
+
+  return (
+    <section className="section" id="work">
+      <div className="shell">
+        <div className="section-head" data-reveal>
+          <div>
+            <p className="eyebrow">
+              <span>04</span>
+              A few things I&apos;ve made
+            </p>
+            <h2 className="section-title">
+              Selected <em>work.</em>
+            </h2>
+          </div>
+          <p className="section-note">
+            Different challenges, same goal: make something useful, usable and
+            worth using.
+          </p>
+        </div>
+
+        <div className="projects-toolbar" data-reveal>
+          <div className="filters" role="group" aria-label="Filter projects by type">
+            {projectFilters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`filter${filter === item.id ? " is-active" : ""}`}
+                aria-pressed={filter === item.id}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+                <span>{filterCounts[item.id]}</span>
+              </button>
+            ))}
+          </div>
+          <p className="projects-count" aria-live="polite">
+            Showing {String(visibleProjects.length).padStart(2, "0")} of{" "}
+            {String(projects.length).padStart(2, "0")}
+          </p>
+        </div>
+
+        <div className="projects-grid" ref={gridRef}>
+          {visibleProjects.map((project, index) => (
+            <article
+              className="project-card"
+              key={project.number}
+              style={{ "--delay": `${(index % 2) * 70}ms` }}
+              onMouseMove={handlePointerMove}
+            >
+              <ProjectVisual project={project} />
+
+              <div className="project-body">
+                <div className="project-meta">
+                  <span className="project-category">{project.category}</span>
+                  <span>
+                    {project.number} / {String(projects.length).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+
+                <div className="project-tech">
+                  {project.tech.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+
+                {(project.liveUrl || project.sourceUrl) && (
+                  <div className="project-links">
+                    {project.liveUrl && (
+                      <a
+                        className="project-link"
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Live preview
+                        <ArrowUpRight />
+                      </a>
+                    )}
+                    {project.sourceUrl && (
+                      <a
+                        className="project-link"
+                        href={project.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Source code
+                        <ArrowUpRight />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
