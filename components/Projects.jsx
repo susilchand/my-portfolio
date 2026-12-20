@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { projectFilters, projects } from "@/lib/data";
 import ProjectVisual from "./ProjectVisual";
-import { ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 
 const filterCounts = projectFilters.reduce((counts, filter) => {
   counts[filter.id] =
@@ -15,7 +16,10 @@ const filterCounts = projectFilters.reduce((counts, filter) => {
 
 export default function Projects() {
   const [filter, setFilter] = useState("all");
+  const [galleryProject, setGalleryProject] = useState(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const gridRef = useRef(null);
+  const screenshotDialogRef = useRef(null);
 
   const visibleProjects = useMemo(
     () =>
@@ -52,11 +56,34 @@ export default function Projects() {
     return () => observer.disconnect();
   }, [filter]);
 
+  useEffect(() => {
+    if (!galleryProject) return;
+
+    const dialog = screenshotDialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+
+    return () => {
+      if (dialog?.open) dialog.close();
+    };
+  }, [galleryProject]);
+
   const handlePointerMove = (event) => {
     const card = event.currentTarget;
     const bounds = card.getBoundingClientRect();
     card.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
     card.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+  };
+
+  const openGallery = (project) => {
+    setGalleryIndex(0);
+    setGalleryProject(project);
+  };
+
+  const moveGallery = (offset) => {
+    setGalleryIndex((current) => {
+      const count = galleryProject.screenshots.length;
+      return (current + offset + count) % count;
+    });
   };
 
   return (
@@ -119,6 +146,12 @@ export default function Projects() {
 
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                {project.role && (
+                  <p className="project-role">
+                    <span>Role</span>
+                    {project.role}
+                  </p>
+                )}
 
                 <div className="project-tech">
                   {project.tech.map((tech) => (
@@ -126,8 +159,21 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {(project.liveUrl || project.sourceUrl) && (
+                {(project.screenshots?.length ||
+                  project.liveUrl ||
+                  project.sourceUrl) && (
                   <div className="project-links">
+                    {project.screenshots?.length > 0 && (
+                      <button
+                        className="project-link"
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={() => openGallery(project)}
+                      >
+                        View screenshots ({project.screenshots.length})
+                        <ArrowRight />
+                      </button>
+                    )}
                     {project.liveUrl && (
                       <a
                         className="project-link"
@@ -135,7 +181,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Live preview
+                        {project.liveLabel || "Live preview"}
                         <ArrowUpRight />
                       </a>
                     )}
@@ -152,10 +198,83 @@ export default function Projects() {
                     )}
                   </div>
                 )}
+                {project.accessNote && (
+                  <p className="project-access-note">{project.accessNote}</p>
+                )}
               </div>
             </article>
           ))}
         </div>
+
+        {galleryProject && (
+          <dialog
+            ref={screenshotDialogRef}
+            className="screenshot-dialog"
+            aria-labelledby="screenshot-dialog-title"
+            onClose={() => setGalleryProject(null)}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                screenshotDialogRef.current?.close();
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") moveGallery(-1);
+              if (event.key === "ArrowRight") moveGallery(1);
+            }}
+          >
+            <div className="screenshot-dialog-content">
+              <div className="screenshot-dialog-header">
+                <div>
+                  <p className="eyebrow">Project screenshots</p>
+                  <h2 id="screenshot-dialog-title">{galleryProject.title}</h2>
+                </div>
+                <button
+                  className="screenshot-dialog-close"
+                  type="button"
+                  onClick={() => screenshotDialogRef.current?.close()}
+                >
+                  Close
+                </button>
+              </div>
+
+              <div className="screenshot-image-stage">
+                <Image
+                  src={galleryProject.screenshots[galleryIndex]}
+                  alt={`${galleryProject.title} screenshot ${galleryIndex + 1} of ${galleryProject.screenshots.length}`}
+                  fill
+                  sizes="(max-width: 760px) 94vw, 1100px"
+                  className="screenshot-dialog-image"
+                  unoptimized
+                />
+              </div>
+
+              <div className="screenshot-dialog-controls">
+                <button
+                  className="screenshot-dialog-nav"
+                  type="button"
+                  onClick={() => moveGallery(-1)}
+                  aria-label="Previous screenshot"
+                >
+                  <ArrowRight className="screenshot-previous-icon" />
+                  Previous
+                </button>
+                <span aria-live="polite">
+                  {String(galleryIndex + 1).padStart(2, "0")} /{" "}
+                  {String(galleryProject.screenshots.length).padStart(2, "0")}
+                </span>
+                <button
+                  className="screenshot-dialog-nav"
+                  type="button"
+                  onClick={() => moveGallery(1)}
+                  aria-label="Next screenshot"
+                >
+                  Next
+                  <ArrowRight />
+                </button>
+              </div>
+            </div>
+          </dialog>
+        )}
       </div>
     </section>
   );

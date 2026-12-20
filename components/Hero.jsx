@@ -26,9 +26,9 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lede" data-reveal style={{ "--delay": "120ms" }}>
-            I&apos;m <strong>Susil Chand</strong> — a full stack developer
-            crafting useful, considered digital products, from the first sketch
-            to the final detail.
+            I&apos;m <strong>Susil Chand</strong> — a Frontend Developer and
+            aspiring Full Stack Developer who enjoys building modern, responsive
+            and user-friendly web applications.
           </p>
 
           <div className="hero-actions" data-reveal style={{ "--delay": "180ms" }}>
@@ -81,7 +81,7 @@ export default function Hero() {
                 S<span>.</span>
               </div>
               <div className="id-card-meta">
-                <span className="id-label">Full Stack Developer</span>
+                <span className="id-label">Frontend Developer</span>
                 <strong>Susil Chand</strong>
               </div>
             </div>

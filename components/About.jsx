@@ -26,19 +26,20 @@ export default function About() {
         <div className="about-grid">
           <div className="about-copy" data-reveal>
             <p className="about-lead">
-              I&apos;m a full stack developer who enjoys turning complex problems
-              into clear, approachable digital products.
+              I&apos;m a Computer Science student building practical
+              frontend and full stack experience.
             </p>
             <p>
-              My journey started with a simple curiosity about how the web
-              works. Since then, I&apos;ve explored everything from responsive
-              interfaces to data-rich applications, always looking for the right
-              balance between thoughtful design and dependable code.
+              I&apos;m currently working as a Frontend Developer Intern at
+              Origin Business Solutions (OBS Myanmar), where I use React,
+              TypeScript, Tailwind CSS and shadcn/ui to build reusable,
+              responsive interfaces.
             </p>
             <p>
-              I care about the details people feel, even when they don&apos;t
-              notice them — and I&apos;m always excited to learn something new
-              along the way.
+              My work includes CMS functionality, API integration, form
+              handling and React Query server-state management. I enjoy
+              collaborating with developers and learning how frontend work
+              connects with the wider application.
             </p>
             <a className="text-link" href="#contact">
               Get to know me

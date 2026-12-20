@@ -1202,7 +1202,7 @@ figure {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
@@ -1417,6 +1417,20 @@ figure {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   isolation: isolate;
+}
+
+.project-preview-image {
+  position: absolute;
+  inset: 14% 7% 12%;
+  overflow: hidden;
+  border: 1px solid rgba(241, 239, 231, 0.3);
+  border-radius: 8px;
+  background: #f5f6fa;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+.project-preview-image img {
+  object-fit: contain;
 }
 
 .project-visual::before,
@@ -1954,6 +1968,159 @@ figure {
   background: linear-gradient(90deg, #815e3b, #b88851 50%, #785b3e);
 }
 
+/* Featured and learning project artwork */
+
+.techhaven-art,
+.techhaven-cms-art,
+.learning-art {
+  position: absolute;
+  inset: 12%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 11, 9, 0.72);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+}
+
+.techhaven-art {
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 4px;
+}
+
+.techhaven-cms-art {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 4px;
+}
+
+.cms-sidebar {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  height: 100%;
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+}
+
+.cms-sidebar i,
+.cms-content i {
+  display: block;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.cms-sidebar i:first-child {
+  width: 70%;
+  background: var(--accent);
+}
+
+.cms-content {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.cms-content i {
+  height: 18px;
+  background: rgba(241, 239, 231, 0.1);
+}
+
+.cms-content i:first-child {
+  width: 55%;
+  height: 9px;
+  background: var(--muted);
+}
+
+.techhaven-store {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(18px, 3vw, 32px);
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+
+.techhaven-storefront {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  width: 100%;
+  height: 70%;
+  padding: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.techhaven-storefront i {
+  height: 12%;
+  min-height: 8px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.techhaven-storefront i:first-child {
+  width: 72%;
+  background: var(--accent);
+}
+
+.techhaven-storefront i:last-child {
+  width: 48%;
+}
+
+.techhaven-tag {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.learning-art {
+  width: 58%;
+  height: 58%;
+  margin: auto;
+  border-radius: 50%;
+}
+
+.learning-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(200, 242, 107, 0.38);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 40px rgba(200, 242, 107, 0.08);
+}
+
+.learning-pulse {
+  position: absolute;
+  width: 88%;
+  height: 88%;
+  border: 1px dashed rgba(241, 239, 231, 0.14);
+  border-radius: 50%;
+  animation: spin 30s linear infinite;
+}
+
+.learning-caption {
+  position: absolute;
+  bottom: 11%;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 /* Project body */
 
 .project-body {
@@ -1996,6 +2163,22 @@ figure {
   line-height: 1.8;
 }
 
+.project-body .project-role {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  color: #c7c6bb;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.project-role span {
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
 .project-tech {
   display: flex;
   flex-wrap: wrap;
@@ -2020,7 +2203,9 @@ figure {
   margin-top: 18px;
 }
 
-.project-link {
+.project-link,
+.screenshot-dialog-close,
+.screenshot-dialog-nav {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2031,19 +2216,108 @@ figure {
   color: var(--text);
   font-size: 10.5px;
   font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease,
     background 0.2s ease;
 }
 
-.project-link svg {
+.project-link svg,
+.screenshot-dialog-nav svg {
   width: 12px;
   height: 12px;
 }
 
-.project-link:hover {
+.project-link:hover,
+.screenshot-dialog-close:hover,
+.screenshot-dialog-nav:hover {
   border-color: var(--accent);
   background: var(--accent);
   color: #0c0e07;
+}
+
+.project-access-note {
+  margin-top: 10px !important;
+  font-size: 11px !important;
+}
+
+.screenshot-dialog {
+  width: min(1120px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+}
+
+.screenshot-dialog::backdrop {
+  background: rgba(5, 6, 5, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.screenshot-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(100dvh - 34px);
+  padding: clamp(16px, 3vw, 26px);
+}
+
+.screenshot-dialog-header,
+.screenshot-dialog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.screenshot-dialog-header .eyebrow {
+  margin: 0 0 6px;
+}
+
+.screenshot-dialog-header h2 {
+  margin: 0;
+  font-size: clamp(17px, 2.5vw, 23px);
+  font-weight: 500;
+}
+
+.screenshot-dialog-close,
+.screenshot-dialog-nav {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.screenshot-image-stage {
+  position: relative;
+  height: min(66vh, 680px);
+  min-height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0c0e12;
+}
+
+.screenshot-dialog-image {
+  object-fit: contain;
+}
+
+.screenshot-dialog-controls > span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.screenshot-previous-icon {
+  transform: rotate(180deg);
 }
 
 /* --------------------------------------------------------------------------

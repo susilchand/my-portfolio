@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function ProjectVisual({ project }) {
   return (
     <div className={`project-visual visual-${project.visual}`}>
@@ -9,7 +11,60 @@ export default function ProjectVisual({ project }) {
       </div>
 
       <div className="visual-art" aria-hidden="true">
-        {project.visual === "loan" && (
+        {project.previewImage ? (
+          <span className="project-preview-image">
+            <Image
+              src={project.previewImage}
+              alt=""
+              fill
+              sizes="(max-width: 760px) 90vw, 45vw"
+              unoptimized
+            />
+          </span>
+        ) : project.visual === "techhaven-store" ? (
+          <div className="techhaven-art">
+            <span className="techhaven-store">TECH HAVEN</span>
+            <div className="techhaven-storefront">
+              <i />
+              <i />
+              <i />
+            </div>
+            <span className="techhaven-tag">E-commerce website</span>
+          </div>
+        ) : project.visual === "techhaven-cms" ? (
+          <div className="techhaven-cms-art">
+            <span className="cms-sidebar">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="cms-content">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="techhaven-tag">Content dashboard</span>
+          </div>
+        ) : project.visual === "websocket" ? (
+          <div className="learning-art">
+            <span className="learning-icon">WS</span>
+            <span className="learning-pulse" />
+            <span className="learning-caption">Real-time events</span>
+          </div>
+        ) : project.visual === "auth" ? (
+          <div className="learning-art">
+            <span className="learning-icon">AU</span>
+            <span className="learning-pulse" />
+            <span className="learning-caption">Sessions & access</span>
+          </div>
+        ) : project.visual === "docker" ? (
+          <div className="learning-art">
+            <span className="learning-icon">DK</span>
+            <span className="learning-pulse" />
+            <span className="learning-caption">Containers & services</span>
+          </div>
+        ) : project.visual === "loan" ? (
           <div className="loan-ui">
             <div className="ui-sidebar">
               <i />
@@ -31,9 +86,7 @@ export default function ProjectVisual({ project }) {
               </div>
             </div>
           </div>
-        )}
-
-        {project.visual === "donation" && (
+        ) : project.visual === "donation" ? (
           <div className="donation-art">
             <span className="donation-sun">✳</span>
             <span className="donation-ring" />
@@ -43,9 +96,7 @@ export default function ProjectVisual({ project }) {
               good.
             </span>
           </div>
-        )}
-
-        {project.visual === "quiz" && (
+        ) : project.visual === "quiz" ? (
           <div className="quiz-art">
             <span className="quiz-image">
               <i />
@@ -60,9 +111,7 @@ export default function ProjectVisual({ project }) {
             </span>
             <span className="quiz-spark">✦</span>
           </div>
-        )}
-
-        {project.visual === "dental" && (
+        ) : project.visual === "dental" ? (
           <div className="dental-art">
             <span className="dental-cross">+</span>
             <span className="dental-circle">✳</span>
@@ -74,9 +123,7 @@ export default function ProjectVisual({ project }) {
               simple
             </span>
           </div>
-        )}
-
-        {project.visual === "smartshare" && (
+        ) : project.visual === "smartshare" ? (
           <div className="share-art">
             <span className="share-orbit share-orbit-a" />
             <span className="share-orbit share-orbit-b" />
@@ -85,9 +132,7 @@ export default function ProjectVisual({ project }) {
             <i className="share-node node-b" />
             <i className="share-node node-c" />
           </div>
-        )}
-
-        {project.visual === "pagoda" && (
+        ) : project.visual === "pagoda" ? (
           <div className="pagoda-art">
             <span className="pagoda-sun" />
             <span className="pagoda-roof roof-one" />
@@ -95,7 +140,7 @@ export default function ProjectVisual({ project }) {
             <span className="pagoda-roof roof-three" />
             <span className="pagoda-base" />
           </div>
-        )}
+        ) : null}
       </div>
 
       <span className="visual-number" aria-hidden="true">

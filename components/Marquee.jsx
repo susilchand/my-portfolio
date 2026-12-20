@@ -1,6 +1,6 @@
 const words = [
   "Design minded",
-  "Developer at heart",
+  "Frontend developer",
   "Always learning",
   "Built with purpose",
   "Details matter",

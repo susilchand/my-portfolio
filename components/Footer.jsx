@@ -12,7 +12,7 @@ export default function Footer() {
           </span>
           <span className="brand-text">
             <span className="brand-name">Susil Chand</span>
-            <span className="brand-role">Full Stack Developer</span>
+            <span className="brand-role">Frontend Developer</span>
           </span>
         </a>
 

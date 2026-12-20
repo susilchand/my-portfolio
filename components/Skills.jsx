@@ -15,8 +15,8 @@ export default function Skills() {
             </h2>
           </div>
           <p className="section-note">
-            A versatile stack for taking ideas from a blank page to a working
-            product — chosen for clarity, not novelty.
+            Technologies grouped by practical experience. I continue to learn
+            and strengthen every area while avoiding unsupported skill claims.
           </p>
         </div>
 

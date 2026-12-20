@@ -2,17 +2,17 @@ import "./globals.css";
 
 export const metadata = {
   title: {
-    default: "Susil Chand — Full Stack Developer",
+    default: "Susil Chand — Frontend Developer",
     template: "%s — Susil Chand",
   },
   description:
-    "Portfolio of Susil Chand, a full stack developer in Myanmar building thoughtful, useful digital products — from the first sketch to the final detail.",
+    "Portfolio of Susil Chand, a frontend developer and aspiring full stack developer in Myanmar building responsive, user-friendly web applications.",
   keywords: [
     "Susil Chand",
-    "Full Stack Developer",
+    "Frontend Developer",
     "Web Developer",
     "React",
-    "Next.js",
+    "Frontend Development",
     "Portfolio",
     "Myanmar",
   ],
@@ -22,15 +22,15 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Susil Chand — Portfolio",
-    title: "Susil Chand — Full Stack Developer",
+    title: "Susil Chand — Frontend Developer",
     description:
-      "Thoughtful code. Meaningful experiences. A portfolio of full stack work by Susil Chand.",
+      "Responsive interfaces, practical CMS work and a growing full stack journey by Susil Chand.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Susil Chand — Full Stack Developer",
+    title: "Susil Chand — Frontend Developer",
     description:
-      "Thoughtful code. Meaningful experiences. A portfolio of full stack work by Susil Chand.",
+      "Responsive interfaces, practical CMS work and a growing full stack journey by Susil Chand.",
   },
   robots: {
     index: true,

@@ -26,7 +26,7 @@ export default function Experience() {
           <article className="exp-card" data-reveal>
             <div className="exp-top">
               <span className="tag-accent">Currently</span>
-              <span className="exp-period">2026 — Present</span>
+              <span className="exp-period">Oct 05, 2026 — 3-month internship</span>
             </div>
 
             <div className="exp-role">
@@ -34,24 +34,28 @@ export default function Experience() {
                 ✳
               </span>
               <div>
-                <h3>Freelance Developer</h3>
-                <p>Independent practice</p>
+                <h3>Frontend Developer Intern</h3>
+                <p>Origin Business Solutions (OBS Myanmar)</p>
               </div>
             </div>
 
             <p className="exp-copy">
-              Building thoughtful, custom websites and digital experiences for
-              small businesses and clients.
+              Developing responsive React and TypeScript interfaces with
+              Tailwind CSS and shadcn/ui. Contributing to reusable components,
+              CMS functionality, API integration, form validation and shared
+              application state on a collaborative project.
             </p>
 
             <div className="exp-tags">
-              <span>Web design</span>
-              <span>Full stack development</span>
-              <span>Client work</span>
+              <span>React</span>
+              <span>TypeScript</span>
+              <span>CMS</span>
+              <span>REST APIs</span>
+              <span>React Query</span>
             </div>
 
             <div className="exp-foot">
-              <span>Independent practice</span>
+              <span>Internship in progress</span>
               <span className="exp-location">
                 <i aria-hidden="true" />
                 Myanmar
