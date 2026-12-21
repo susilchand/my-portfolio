@@ -146,6 +146,18 @@ export default function Projects() {
 
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                {project.features?.length > 0 && (
+                  <div className="project-feature-block">
+                    <span className="project-feature-label">
+                      {project.featureLabel || "Features"}
+                    </span>
+                    <ul className="project-features">
+                      {project.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {project.role && (
                   <p className="project-role">
                     <span>Role</span>
