@@ -103,8 +103,21 @@ export default function SiteHeader() {
         </nav>
 
         <div className="nav-actions">
-          <a className="nav-cta" href="#contact">
-            Let&apos;s talk
+          <a
+            className="nav-cv"
+            href={profile.cvUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View CV PDF in a new tab"
+          >
+            <span className="nav-cv-label">View CV</span>
+            <span className="nav-cv-short" aria-hidden="true">
+              CV
+            </span>
+            <ArrowUpRight />
+          </a>
+          <a className="nav-cta" href="#contact" aria-label="Let&apos;s talk">
+            <span className="nav-cta-label">Let&apos;s talk</span>
             <ArrowRight />
           </a>
           <button

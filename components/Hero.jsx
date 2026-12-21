@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { profile, stats } from "@/lib/data";
-import { ArrowRight, ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight, Download } from "./Icons";
 
 export default function Hero() {
   return (
@@ -40,6 +40,30 @@ export default function Hero() {
             <a className="btn btn-ghost" href="#about">
               A little about me
               <ArrowUpRight />
+            </a>
+          </div>
+
+          <div
+            className="hero-cv-actions"
+            data-reveal
+            style={{ "--delay": "210ms" }}
+          >
+            <a
+              className="hero-cv-link"
+              href={profile.cvUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View CV
+              <ArrowUpRight />
+            </a>
+            <a
+              className="hero-cv-link"
+              href={profile.cvUrl}
+              download="Susil-Chand-Junior-Developer-CV.pdf"
+            >
+              Download PDF
+              <Download />
             </a>
           </div>
 
