@@ -886,22 +886,21 @@ figure {
   text-transform: uppercase;
 }
 
-.id-monogram {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: var(--text);
-  font-family: var(--display);
-  font-size: clamp(104px, 11vw, 158px);
-  font-style: italic;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
-  transform: translate(-56%, -52%);
-  user-select: none;
+.id-photo-frame {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  margin: 14px 0;
+  overflow: hidden;
+  border: 1px solid rgba(241, 239, 231, 0.2);
+  border-radius: 2px;
+  background: #292a27;
 }
 
-.id-monogram span {
-  color: var(--accent);
+.id-photo {
+  object-fit: cover;
+  object-position: center;
 }
 
 .id-card-meta {
@@ -1475,14 +1474,6 @@ figure {
   background: linear-gradient(140deg, #28443e, #172622 62%, #213530);
 }
 
-.visual-smartshare::before {
-  background: linear-gradient(140deg, #44304c, #231c29 62%, #2e2135);
-}
-
-.visual-pagoda::before {
-  background: linear-gradient(140deg, #57402c, #2a231b 62%, #382d22);
-}
-
 .visual-top {
   position: absolute;
   z-index: 3;
@@ -1831,143 +1822,6 @@ figure {
   text-transform: uppercase;
 }
 
-/* Visual art — SmartShare */
-
-.share-art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 186px;
-  height: 186px;
-}
-
-.share-orbit {
-  position: absolute;
-  width: 136px;
-  height: 136px;
-  border: 1px solid rgba(224, 172, 238, 0.4);
-  border-radius: 50%;
-}
-
-.share-orbit-a {
-  transform: rotate(57deg) scaleX(0.48);
-}
-
-.share-orbit-b {
-  transform: rotate(-57deg) scaleX(0.48);
-}
-
-.share-center {
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(224, 172, 238, 0.6);
-  border-radius: 50%;
-  background: #302436;
-  color: #e2b9ee;
-  font-family: var(--display);
-  font-size: 25px;
-  font-style: italic;
-}
-
-.share-node {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: 2px solid #e2b9ee;
-  border-radius: 50%;
-  background: #382940;
-  box-shadow: 0 0 13px rgba(226, 185, 238, 0.55);
-}
-
-.node-a {
-  top: 26px;
-  left: 88px;
-}
-
-.node-b {
-  right: 25px;
-  bottom: 44px;
-}
-
-.node-c {
-  bottom: 28px;
-  left: 45px;
-}
-
-/* Visual art — Pagoda */
-
-.pagoda-art {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  width: 196px;
-  height: 178px;
-  padding-bottom: 18px;
-  transition: transform 0.5s var(--ease);
-}
-
-.project-card:hover .pagoda-art {
-  transform: translateY(-4px);
-}
-
-.pagoda-sun {
-  position: absolute;
-  top: 6px;
-  right: 22px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(236, 183, 109, 0.3);
-  box-shadow: 0 0 36px rgba(236, 183, 109, 0.16);
-}
-
-.pagoda-roof {
-  position: relative;
-  display: block;
-  height: 0;
-  border-right: 0 solid transparent;
-  border-bottom: 18px solid #d6a869;
-  border-left: 0 solid transparent;
-  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.15));
-}
-
-.roof-one {
-  z-index: 3;
-  width: 78px;
-  border-right-width: 11px;
-  border-left-width: 11px;
-}
-
-.roof-two {
-  z-index: 2;
-  width: 115px;
-  margin-top: -1px;
-  border-right-width: 16px;
-  border-bottom-color: #bc9058;
-  border-left-width: 16px;
-}
-
-.roof-three {
-  z-index: 1;
-  width: 153px;
-  margin-top: -1px;
-  border-right-width: 21px;
-  border-bottom-color: #a77d4e;
-  border-left-width: 21px;
-}
-
-.pagoda-base {
-  width: 123px;
-  height: 30px;
-  border: 1px solid rgba(231, 195, 142, 0.36);
-  background: linear-gradient(90deg, #815e3b, #b88851 50%, #785b3e);
-}
-
 /* Featured and learning project artwork */
 
 .techhaven-art,
@@ -2148,6 +2002,20 @@ figure {
   color: var(--accent);
 }
 
+.project-meta-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-status {
+  padding: 3px 7px;
+  border: 1px solid rgba(200, 242, 107, 0.3);
+  border-radius: 999px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
 .project-body h3 {
   margin: 13px 0 8px;
   font-size: clamp(19px, 2vw, 24px);
@@ -2177,6 +2045,7 @@ figure {
 
 .project-features {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px 14px;
   margin: 10px 0 0;
   padding: 0;
@@ -3042,6 +2911,10 @@ figure {
 
   .project-visual {
     height: clamp(230px, 56vw, 320px);
+  }
+
+  .project-features {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-body {

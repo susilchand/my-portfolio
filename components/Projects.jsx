@@ -139,9 +139,15 @@ export default function Projects() {
               <div className="project-body">
                 <div className="project-meta">
                   <span className="project-category">{project.category}</span>
-                  <span>
-                    {project.number} / {String(projects.length).padStart(2, "0")}
-                  </span>
+                  <div className="project-meta-end">
+                    {project.status && (
+                      <span className="project-status">{project.status}</span>
+                    )}
+                    <span>
+                      {project.number} /{" "}
+                      {String(projects.length).padStart(2, "0")}
+                    </span>
+                  </div>
                 </div>
 
                 <h3>{project.title}</h3>

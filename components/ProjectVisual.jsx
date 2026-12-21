@@ -46,18 +46,6 @@ export default function ProjectVisual({ project }) {
             </span>
             <span className="techhaven-tag">Content dashboard</span>
           </div>
-        ) : project.visual === "websocket" ? (
-          <div className="learning-art">
-            <span className="learning-icon">WS</span>
-            <span className="learning-pulse" />
-            <span className="learning-caption">Real-time events</span>
-          </div>
-        ) : project.visual === "auth" ? (
-          <div className="learning-art">
-            <span className="learning-icon">AU</span>
-            <span className="learning-pulse" />
-            <span className="learning-caption">Sessions & access</span>
-          </div>
         ) : project.visual === "docker" ? (
           <div className="learning-art">
             <span className="learning-icon">DK</span>
@@ -122,23 +110,6 @@ export default function ProjectVisual({ project }) {
               <br />
               simple
             </span>
-          </div>
-        ) : project.visual === "smartshare" ? (
-          <div className="share-art">
-            <span className="share-orbit share-orbit-a" />
-            <span className="share-orbit share-orbit-b" />
-            <span className="share-center">S</span>
-            <i className="share-node node-a" />
-            <i className="share-node node-b" />
-            <i className="share-node node-c" />
-          </div>
-        ) : project.visual === "pagoda" ? (
-          <div className="pagoda-art">
-            <span className="pagoda-sun" />
-            <span className="pagoda-roof roof-one" />
-            <span className="pagoda-roof roof-two" />
-            <span className="pagoda-roof roof-three" />
-            <span className="pagoda-base" />
           </div>
         ) : null}
       </div>

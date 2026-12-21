@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile, stats } from "@/lib/data";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 
@@ -63,7 +64,6 @@ export default function Hero() {
           className="hero-art"
           data-reveal
           style={{ "--delay": "160ms" }}
-          aria-hidden="true"
         >
           <div className="art-stage">
             <span className="ring ring-a" />
@@ -77,8 +77,14 @@ export default function Hero() {
                 <span>Portfolio</span>
                 <span>2026</span>
               </div>
-              <div className="id-monogram">
-                S<span>.</span>
+              <div className="id-photo-frame">
+                <Image
+                  src="/myphoto.png"
+                  alt="Portrait of Susil Chand"
+                  fill
+                  sizes="(max-width: 760px) 45vw, 260px"
+                  className="id-photo"
+                />
               </div>
               <div className="id-card-meta">
                 <span className="id-label">Frontend Developer</span>
