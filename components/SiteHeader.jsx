@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { navItems, profile } from "@/lib/data";
-import { ArrowRight, ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight, BrandIcon } from "./Icons";
 
 export default function SiteHeader() {
   const [active, setActive] = useState("home");
@@ -175,10 +175,14 @@ export default function SiteHeader() {
                 <a
                   key={social.label}
                   href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noreferrer" : undefined}
                   tabIndex={menuOpen ? 0 : -1}
                 >
+                  <BrandIcon
+                    name={social.icon}
+                    className="social-brand-icon"
+                  />
                   {social.label}
                   <ArrowUpRight />
                 </a>

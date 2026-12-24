@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { profile, stats } from "@/lib/data";
-import { ArrowRight, ArrowUpRight, Download } from "./Icons";
+import { ArrowRight, ArrowUpRight, BrandIcon, Download } from "./Icons";
 
 export default function Hero() {
   return (
@@ -74,9 +74,13 @@ export default function Hero() {
                 key={social.label}
                 className="social-chip"
                 href={social.href}
-                target="_blank"
-                rel="noreferrer"
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                rel={social.href.startsWith("http") ? "noreferrer" : undefined}
               >
+                <BrandIcon
+                  name={social.icon}
+                  className="social-brand-icon"
+                />
                 {social.label}
                 <ArrowUpRight />
               </a>

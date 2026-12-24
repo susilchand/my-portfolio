@@ -1,5 +1,5 @@
 import { profile } from "@/lib/data";
-import { ArrowRight, ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight, BrandIcon } from "./Icons";
 import LocalTime from "./LocalTime";
 
 export default function Contact() {
@@ -56,9 +56,13 @@ export default function Contact() {
                   key={social.label}
                   className="social-chip"
                   href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noreferrer" : undefined}
                 >
+                  <BrandIcon
+                    name={social.icon}
+                    className="social-brand-icon"
+                  />
                   {social.label}
                   <ArrowUpRight />
                 </a>

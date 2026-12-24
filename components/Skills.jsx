@@ -1,4 +1,35 @@
 import { skillGroups } from "@/lib/data";
+import { BrandIcon } from "./Icons";
+
+const skillIcons = {
+  HTML: "html",
+  CSS: "css",
+  JavaScript: "javascript",
+  TypeScript: "typescript",
+  React: "react",
+  "Tailwind CSS": "tailwind",
+  "shadcn/ui": "shadcn",
+  "React Router": "react-router",
+  "Node.js": "node",
+  PHP: "php",
+  Laravel: "laravel",
+  "REST API Integration": "api",
+  PostgreSQL: "postgresql",
+  MySQL: "mysql",
+  MongoDB: "mongodb",
+  "Prisma ORM": "prisma",
+  Neon: "neon",
+  Git: "git",
+  GitHub: "github",
+  Docker: "docker",
+  "VS Code": "vscode",
+  Postman: "postman",
+  "React Query": "react-query",
+  "React Hook Form": "react-hook-form",
+  Zod: "zod",
+  "Socket.IO": "socketio",
+  "Lucide React": "lucide",
+};
 
 export default function Skills() {
   return (
@@ -40,7 +71,13 @@ export default function Skills() {
               <ul className="skill-list">
                 {group.skills.map((skill, index) => (
                   <li key={skill}>
-                    <span>{skill}</span>
+                    <span className="skill-name">
+                      <BrandIcon
+                        name={skillIcons[skill]}
+                        className="skill-brand-icon"
+                      />
+                      {skill}
+                    </span>
                     <span className="skill-index">
                       {String(index + 1).padStart(2, "0")}
                     </span>
